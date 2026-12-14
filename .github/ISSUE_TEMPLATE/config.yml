@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support and project guidance
+    url: https://github.com/DhawalShankar/golang4all/blob/main/SUPPORT.md
+    about: Find the right place for learning questions, support, or GoLab issues.
+  - name: Go learner community
+    url: https://chat.whatsapp.com/G642UWUIanCJjF8jzavUPA
+    about: Join community conversations and get meetup announcements.

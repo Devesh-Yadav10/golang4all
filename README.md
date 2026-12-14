@@ -97,6 +97,13 @@ Untrusted code is executed inside isolated containers with:
 
 A persistent Go build cache is also used to make repeated compilation faster.
 
+Today, GoLab is a single-snippet playground. Its longer-term direction is a
+Go-first coding-practice platform with curated challenges, judged test cases,
+learning paths, explanations, and timed contests. Java and JavaScript may be
+considered later, after the Go experience and secure execution model are
+mature; these capabilities are not available today. See the
+[GoLab roadmap](https://github.com/DhawalShankar/golab/blob/main/ROADMAP.md).
+
 ---
 
 ## 🏗️ Architecture
@@ -318,7 +325,9 @@ GolangForAll is built around community contribution.
 
 Start with the [contribution guide](CONTRIBUTING.md). Please also read the
 [Code of Conduct](CODE_OF_CONDUCT.md); security concerns should follow
-[SECURITY.md](SECURITY.md), not be posted publicly.
+[SECURITY.md](SECURITY.md), not be posted publicly. For help finding the right
+place to ask questions, see [SUPPORT.md](SUPPORT.md); project decision-making
+is described in [GOVERNANCE.md](GOVERNANCE.md).
 
 You can contribute by:
 
@@ -344,7 +353,7 @@ Some things we want to explore as the community grows:
 * [ ] Community project showcases
 * [ ] Contributor profiles
 * [ ] Better content discovery
-* [ ] More GoLab capabilities
+* [ ] GoLab challenge-based practice and contests
 * [ ] Community-driven tutorials
 * [ ] Open-source Go projects
 
@@ -381,7 +390,7 @@ timeouts, output capture, and execution telemetry.
 | Repository/service | Responsibility |
 |---|---|
 | GolangForAll | Community content, docs, articles, and announcements |
-| GoLab | Browser-based Go editor and isolated execution |
+| GoLab | Go-first coding practice; currently a browser-based editor and isolated runner |
 
 ---
 

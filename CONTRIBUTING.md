@@ -4,6 +4,9 @@ Thanks for your interest in helping make Go more accessible. Contributions of
 all sizes are welcome, including documentation fixes, community articles,
 frontend improvements, bug reports, and Go API changes.
 
+For general help, use [SUPPORT.md](SUPPORT.md). For how project proposals and
+maintainer decisions work, see [GOVERNANCE.md](GOVERNANCE.md).
+
 ## Find a place to help
 
 - Browse the existing GitHub issues before starting work so efforts do not

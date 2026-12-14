@@ -20,6 +20,13 @@ If you'd rather write than speak, the [blog](/blog) is open to community contrib
 
 Working on a Go project, library, or tool? Share it in the WhatsApp group — feedback, contributors, or just visibility, whatever you're looking for.
 
+For code or documentation contributions to **GoLab**, use the
+[GoLab repository](https://github.com/DhawalShankar/golab) and read its
+[contribution guide](https://github.com/DhawalShankar/golab/blob/main/CONTRIBUTING.md)
+and [roadmap](https://github.com/DhawalShankar/golab/blob/main/ROADMAP.md).
+GoLab is currently a snippet playground; challenge practice and contests are
+future goals, not features available today.
+
 ## Host a meetup
 
 Want to run a GolangForAll meetup in your own city? See the [Meetups](/docs/meetups) page.
