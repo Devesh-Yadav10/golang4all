@@ -4,6 +4,7 @@ import clsx from 'clsx';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
+import CodeBlock from '@theme/CodeBlock';
 import styles from './styles.module.css';
 
 const SECTIONS = [
@@ -251,6 +252,32 @@ export default function Blog() {
                       h3: ({children}) => {
                         const text = String(children);
                         return <h3 id={slugify(text)}>{children}</h3>;
+                      },
+
+                      pre: ({children}) => {
+                        const codeElement = React.Children.toArray(children).find(
+                          React.isValidElement,
+                        );
+
+                        if (!codeElement) {
+                          return <pre>{children}</pre>;
+                        }
+
+                        const code = codeElement.props.children;
+                        if (typeof code !== 'string') {
+                          return <pre>{children}</pre>;
+                        }
+
+                        const languageClass = codeElement.props.className || '';
+                        const language = languageClass.match(
+                          /(?:^|\s)language-([\w-]+)/,
+                        )?.[1];
+
+                        return (
+                          <CodeBlock language={language} showLineNumbers>
+                            {code}
+                          </CodeBlock>
+                        );
                       },
 
                       img: ({src, alt}) => (
