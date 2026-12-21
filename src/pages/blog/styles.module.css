@@ -442,6 +442,16 @@
   letter-spacing: -0.04em;
 }
 
+.creditBrandSection {
+  font-size: 0.82em;
+  line-height: 1.6;
+}
+
+.creditBrandSection h2,
+.creditBrandSection h3 {
+  font-size: 1.15em;
+}
+
 .markdown blockquote {
   border-left: 3px solid var(--ifm-color-primary);
   border-radius: 0 0.65rem 0.65rem 0;

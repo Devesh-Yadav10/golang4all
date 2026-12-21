@@ -63,6 +63,58 @@ function extractHeadings(markdown) {
     .filter(Boolean);
 }
 
+function getNodeText(node) {
+  if (node.type === 'text') {
+    return node.value;
+  }
+
+  return (node.children || []).map(getNodeText).join('');
+}
+
+function rehypeCompactCreditBrandSections() {
+  return (tree) => {
+    const {children} = tree;
+
+    for (let index = 0; index < children.length; index += 1) {
+      const heading = children[index];
+      const headingMatch =
+        heading.type === 'element' && /^h[1-6]$/.exec(heading.tagName);
+
+      if (
+        !headingMatch ||
+        !/\b(?:credits?|brand(?:ing)?|trademark|disclaimer|copyright)\b/i.test(
+          getNodeText(heading),
+        )
+      ) {
+        continue;
+      }
+
+      const headingLevel = Number(headingMatch[0].slice(1));
+      let end = index + 1;
+
+      while (end < children.length) {
+        const nextHeading =
+          children[end].type === 'element' &&
+          /^h[1-6]$/.exec(children[end].tagName);
+
+        if (nextHeading && Number(nextHeading[0].slice(1)) <= headingLevel) {
+          break;
+        }
+
+        end += 1;
+      }
+
+      const section = children.slice(index, end);
+      children.splice(index, end - index, {
+        type: 'element',
+        tagName: 'div',
+        properties: {className: ['creditBrandSection']},
+        children: section,
+      });
+    }
+  };
+}
+
 function getPostExcerpt(markdown) {
   const text = String(markdown || '')
     .replace(/!\[([^\]]*)\]\([^)]+\)/g, '$1')
@@ -243,7 +295,10 @@ export default function Blog() {
                 <div className={styles.markdown}>
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm]}
-                    rehypePlugins={[rehypeRaw]}
+                    rehypePlugins={[
+                      rehypeRaw,
+                      rehypeCompactCreditBrandSections,
+                    ]}
                     components={{
                       h2: ({children}) => {
                         const text = String(children);
