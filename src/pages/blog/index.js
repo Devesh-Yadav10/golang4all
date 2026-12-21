@@ -387,6 +387,32 @@ export default function Blog() {
                     Learn, build, share, and meet with the GolangForAll
                     community.
                   </p>
+                  <aside
+                    className={styles.contributeCallout}
+                    aria-labelledby="write-post-title">
+                    <h2 id="write-post-title">Write a post on GitHub</h2>
+                    <ol>
+                      <li>
+                        <a href="https://github.com/DhawalShankar/golang4all/issues/new?template=blog-post.yml">
+                          Open a blog post issue
+                        </a>{' '}
+                        to pitch a topic or claim an idea.
+                      </li>
+                      <li>
+                        Paste an outline or rough Markdown draft. Use the{' '}
+                        <a href="https://github.com/DhawalShankar/golang4all/blob/main/.github/BLOG_POST_TEMPLATE.md">
+                          copy-paste starter
+                        </a>{' '}
+                        if helpful.
+                      </li>
+                      <li>
+                        Maintainers will help with formatting, metadata, and
+                        images, then publish through the site. Rough drafts are
+                        welcome; canonical URLs can be shared as optional
+                        metadata for maintainers to handle.
+                      </li>
+                    </ol>
+                  </aside>
                 </header>
 
                 {filteredPosts.length === 0 ? (

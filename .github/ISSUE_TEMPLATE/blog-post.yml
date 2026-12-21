@@ -1,0 +1,71 @@
+name: Blog post contribution
+description: Pitch a Go article or share an outline or rough draft for the blog.
+title: "[Blog] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing to the GolangForAll blog!
+
+        Posts are reviewed by maintainers and published through the site's admin console. You do not need to open a pull request or add YAML frontmatter. We can help with Markdown formatting, post metadata, and images.
+
+        You can use the [copy-paste blog post starter](https://github.com/DhawalShankar/golang4all/blob/main/.github/BLOG_POST_TEMPLATE.md).
+  - type: input
+    id: post_title
+    attributes:
+      label: Post title
+      description: A working title is fine.
+      placeholder: How I debugged a slow Go service
+    validations:
+      required: true
+  - type: dropdown
+    id: post_format
+    attributes:
+      label: Post format
+      options:
+        - Short bug fix / debugging note
+        - Go tutorial or package teardown
+        - Project build log
+        - Meetup talk recap
+    validations:
+      required: true
+  - type: textarea
+    id: outline_or_draft
+    attributes:
+      label: Target outline or rough draft
+      description: Paste Markdown if you have a draft. Rough notes and outlines are welcome.
+      placeholder: |
+        ## Problem / Context
+        What did you run into?
+
+        ## Working Go Example
+        Add a small, reproducible example if relevant.
+
+        ## Key Takeaway
+        What should another Go developer learn?
+      render: markdown
+    validations:
+      required: true
+  - type: input
+    id: author_name
+    attributes:
+      label: Author name
+      placeholder: Your name or preferred byline
+    validations:
+      required: true
+  - type: input
+    id: author_link
+    attributes:
+      label: Author link
+      description: Optional GitHub, X, or personal website link for attribution.
+      placeholder: https://github.com/your-name
+    validations:
+      required: false
+  - type: input
+    id: canonical_url
+    attributes:
+      label: Canonical URL (optional)
+      description: If this draft was published elsewhere, share its canonical URL. Maintainers can handle this as optional metadata.
+      placeholder: https://example.com/original-post
+    validations:
+      required: false

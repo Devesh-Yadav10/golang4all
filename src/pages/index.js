@@ -100,8 +100,8 @@ export default function Home() {
               <span className={styles.cardNumber}>03 / CONTRIBUTE</span>
               <h3>Build &amp; share</h3>
               <p>
-                Bring a project, a lesson, or a question. There is always
-                something worth sharing.
+                Share a project, publish a post on the blog, or ask a question.
+                There is always something worth sharing.
               </p>
               <span className={styles.cardLink}>Get involved <span aria-hidden="true">↗</span></span>
             </Link>

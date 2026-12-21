@@ -14,7 +14,15 @@ Write to **work.dshukla@gmail.com** with a rough topic and we'll find a slot.
 
 ## Write for the blog
 
-If you'd rather write than speak, the [blog](/blog) is open to community contributions — backend engineering notes, build logs, things you learned the hard way. Reach out on the WhatsApp group or by email and we'll get you set up.
+If you'd rather write than speak, contribute a debugging note, Go tutorial,
+project build log, or meetup recap:
+
+1. [Open a blog post issue](https://github.com/DhawalShankar/golang4all/issues/new?template=blog-post.yml) with your idea or draft.
+2. Paste a rough outline or Markdown draft; the [copy-paste starter](https://github.com/DhawalShankar/golang4all/blob/main/.github/BLOG_POST_TEMPLATE.md) is optional.
+3. Maintainers will help with formatting, metadata, and images, then publish it through the blog admin console. Rough drafts are welcome. Canonical URLs are optional metadata maintainers can handle; the blog does not use canonical frontmatter.
+
+No pull request or frontmatter is required. Posts are reviewed before they are
+published.
 
 ## Build and open source
 
