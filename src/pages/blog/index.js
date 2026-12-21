@@ -5,6 +5,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import CodeBlock from '@theme/CodeBlock';
+import Mermaid from '@theme/Mermaid';
 import styles from './styles.module.css';
 
 const SECTIONS = [
@@ -272,6 +273,10 @@ export default function Blog() {
                         const language = languageClass.match(
                           /(?:^|\s)language-([\w-]+)/,
                         )?.[1];
+
+                        if (language?.toLowerCase() === 'mermaid') {
+                          return <Mermaid value={code} />;
+                        }
 
                         return (
                           <CodeBlock language={language} showLineNumbers>
