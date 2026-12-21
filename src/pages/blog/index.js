@@ -108,7 +108,7 @@ function rehypeCompactCreditBrandSections() {
       children.splice(index, end - index, {
         type: 'element',
         tagName: 'div',
-        properties: {className: ['creditBrandSection']},
+        properties: {className: [styles.creditBrandSection]},
         children: section,
       });
     }
