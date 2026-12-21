@@ -1,4 +1,4 @@
-import React, {useEffect, useMemo, useState} from 'react';
+import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import Layout from '@theme/Layout';
 import clsx from 'clsx';
 import ReactMarkdown from 'react-markdown';
@@ -136,15 +136,14 @@ function getPostExcerpt(markdown) {
 export default function Blog() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
 
   const [activeSlug, setActiveSlug] = useState(null);
   const [activeSection, setActiveSection] = useState(null);
 
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-
-    setActiveSlug(params.get('slug'));
-    setActiveSection(params.get('section'));
+  const loadPosts = useCallback(() => {
+    setLoading(true);
+    setLoadError(null);
 
     fetch('/api/posts')
       .then((response) => {
@@ -160,11 +159,21 @@ export default function Blog() {
       .catch((error) => {
         console.error('Failed to load blog posts:', error);
         setPosts([]);
+        setLoadError('Unable to load blog posts. Please try again.');
       })
       .finally(() => {
         setLoading(false);
       });
   }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+
+    setActiveSlug(params.get('slug'));
+    setActiveSection(params.get('section'));
+
+    loadPosts();
+  }, [loadPosts]);
 
   const activePost = useMemo(
     () => posts.find((post) => post.slug === activeSlug),
@@ -415,7 +424,14 @@ export default function Blog() {
                   </aside>
                 </header>
 
-                {filteredPosts.length === 0 ? (
+                {loadError ? (
+                  <div role="alert">
+                    <p>{loadError}</p>
+                    <button type="button" onClick={loadPosts}>
+                      Retry
+                    </button>
+                  </div>
+                ) : filteredPosts.length === 0 ? (
                   <p>No posts yet.</p>
                 ) : (
                   <div className={styles.postList}>
