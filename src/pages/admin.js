@@ -3,6 +3,20 @@ import React, { useState, useEffect, useRef } from 'react';
 import Layout from '@theme/Layout';
 import styles from './admin.module.css';
 
+const SECTION_LABELS = {
+  fundamentals: 'Fundamentals',
+  backend: 'Backend Engineering',
+  systems: 'Systems & Concurrency',
+  projects: 'Build Logs',
+  now: 'Now',
+  meetups: 'Meetups',
+  announcements: 'Announcements',
+};
+
+function getSectionLabel(section) {
+  return SECTION_LABELS[String(section || '').trim().toLowerCase()] || section || 'Uncategorized';
+}
+
 export default function AdminPanel() {
   const [posts, setPosts] = useState([]);
   const [title, setTitle] = useState('');
@@ -215,7 +229,7 @@ export default function AdminPanel() {
           {posts.map((post) => (
             <li key={post.id} className={styles.postItem}>
               <span className={styles.postTitle}>
-                <span className={styles.postSection}>{post.section}</span>
+                <span className={styles.postSection}>{getSectionLabel(post.section)}</span>
                 {post.title}
               </span>
               <span className={styles.postActions}>

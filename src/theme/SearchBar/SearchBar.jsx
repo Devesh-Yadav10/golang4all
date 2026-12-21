@@ -24,6 +24,21 @@ const BLOG_RESULT_TYPE = "blog";
 const BLOG_RESULT_LIMIT = 3;
 let blogPostsPromise;
 
+const BLOG_SECTION_LABELS = {
+    fundamentals: "Fundamentals",
+    backend: "Backend Engineering",
+    systems: "Systems & Concurrency",
+    projects: "Build Logs",
+    now: "Now",
+    meetups: "Meetups",
+    announcements: "Announcements",
+};
+
+function getBlogSectionLabel(section) {
+    const rawSection = String(section || "Community blog");
+    return BLOG_SECTION_LABELS[rawSection.trim().toLowerCase()] || rawSection;
+}
+
 function fetchBlogPosts() {
     if (!blogPostsPromise) {
         blogPostsPromise = fetch("/api/posts")
@@ -57,10 +72,11 @@ function searchBlogPosts(input, posts, baseUrl) {
     return posts
         .map((post) => {
         const title = post.title;
-        const section = String(post.section || "Community blog");
+        const sectionKey = String(post.section || "Community blog");
+        const section = getBlogSectionLabel(sectionKey);
         const content = String(post.content || "").replace(/<[^>]*>/g, " ");
         const normalizedTitle = title.toLowerCase();
-        const normalizedSection = section.toLowerCase();
+        const normalizedSection = `${sectionKey} ${section}`.toLowerCase();
         const normalizedContent = content.toLowerCase();
         if (!tokens.every((token) => `${normalizedTitle} ${normalizedSection} ${normalizedContent}`.includes(token))) {
             return null;

@@ -16,6 +16,19 @@ const SECTIONS = [
   {key: 'announcements', label: 'Announcements'},
 ];
 
+function getSectionLabel(section) {
+  const normalized = String(section || '').trim().toLowerCase();
+  const aliases = {
+    projects: 'Build Logs',
+    'build logs': 'Build Logs',
+  };
+
+  return SECTIONS.find((item) => item.key === normalized)?.label ||
+    aliases[normalized] ||
+    section ||
+    'Community Blog';
+}
+
 function slugify(text) {
   return text
     .toLowerCase()
@@ -207,13 +220,13 @@ export default function Blog() {
                 <div className={styles.breadcrumbs}>
                   <button onClick={() => navigate('/blog')}>Blog</button>
                   <span>/</span>
-                  <span>{activePost.section}</span>
+                  <span>{getSectionLabel(activePost.section)}</span>
                   <span>/</span>
                   <span>{activePost.title}</span>
                 </div>
 
                 <header className={styles.articleHeader}>
-                  <p className={styles.kicker}>{activePost.section}</p>
+                  <p className={styles.kicker}>{getSectionLabel(activePost.section)}</p>
                   <h1>{activePost.title}</h1>
 
                   <div className={styles.meta}>
@@ -300,7 +313,7 @@ export default function Blog() {
                         onClick={() => openPost(post)}>
                         <div>
                           <div className={styles.postSection}>
-                            {post.section}
+                            {getSectionLabel(post.section)}
                           </div>
 
                           <h2>{post.title}</h2>
