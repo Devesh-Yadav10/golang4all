@@ -67,6 +67,28 @@ Come build something.
 
 **Come be part of GolangForAll.**
 
+## How the community grows
+
+Learning, building, and sharing reinforce each other. You can join at any point
+and contribute in the way that works for you.
+
+```mermaid
+flowchart LR
+    People[People at every experience level]
+    Learn[Learn Go and explore resources]
+    Build[Build projects and try ideas]
+    Share[Share a post, talk, or question]
+    Meet[Meet developers and exchange feedback]
+    OpenSource[Contribute to open source]
+
+    People --> Learn
+    Learn --> Build
+    Build --> Share
+    Share --> Meet
+    Meet --> OpenSource
+    OpenSource -->|Knowledge and ideas| Learn
+```
+
 ---
 
 > *The Go community for everyone.*

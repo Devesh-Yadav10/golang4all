@@ -34,3 +34,30 @@ Want to run a GolangForAll meetup in your own city? See the [Meetups](/docs/meet
 ## Just show up
 
 Not everything here needs a contribution in the traditional sense. Coming to a meetup, asking a question in the group, helping someone else out — that's the community working the way it's meant to.
+
+## A simple contribution loop
+
+Contributions can start small. Share an idea, get feedback from the community,
+and choose a format that helps others learn.
+
+```mermaid
+flowchart TD
+    Idea[An idea, question, project, or lesson]
+    Community[Discuss it with the community]
+    Format{How would you like to share?}
+    Blog[Write a blog post]
+    Meetup[Give a talk or host a meetup]
+    OpenSource[Build or contribute to a project]
+    Feedback[Share it and get feedback]
+    Next[Use what you learned for the next contribution]
+
+    Idea --> Community --> Format
+    Format --> Blog
+    Format --> Meetup
+    Format --> OpenSource
+    Blog --> Feedback
+    Meetup --> Feedback
+    OpenSource --> Feedback
+    Feedback --> Next
+    Next --> Idea
+```

@@ -67,6 +67,20 @@ posts fetched from `/api/posts`. It matches post titles, sections, and article
 content, and selecting a blog result opens that article. If the posts API is
 unavailable, docs and page search remain available.
 
+### Screenshots
+
+These screenshots were captured from the public site with Playwright at a
+1440 × 1000 viewport.
+
+<p align="center">
+  <img src="static/img/screenshots/homepage.png" alt="GolangForAll homepage" width="100%">
+</p>
+
+<p align="center">
+  <img src="static/img/screenshots/docs.png" alt="GolangForAll documentation" width="49%">
+  <img src="static/img/screenshots/blog.png" alt="GolangForAll community blog" width="49%">
+</p>
+
 ---
 
 ## 🧪 GoLab
@@ -108,30 +122,34 @@ mature; these capabilities are not available today. See the
 
 ## 🏗️ Architecture
 
-```text
-                    ┌─────────────────────┐
-                    │    GolangForAll     │
-                    │     Frontend        │
-                    │  Docusaurus/React   │
-                    └──────────┬──────────┘
-                               │
-                 ┌─────────────┴─────────────┐
-                 │                           │
-                 ▼                           ▼
-        ┌─────────────────┐        ┌─────────────────┐
-        │   Go Backend    │        │      GoLab      │
-        │   Blog APIs     │        │  Code Runner    │
-        └────────┬────────┘        └────────┬────────┘
-                 │                          │
-                 ▼                          ▼
-        ┌─────────────────┐        ┌─────────────────┐
-        │   PostgreSQL    │        │     Docker      │
-        │     Storage     │        │   Sandboxes     │
-        └─────────────────┘        └────────┬────────┘
-                                            │
-                                            ▼
-                                       AWS EC2
+```mermaid
+flowchart LR
+    Visitor[Community member]
+
+    subgraph Platform["GolangForAll · Vercel"]
+        Site[Docusaurus and React site]
+        API[Go content API functions]
+        Site -->|Posts and image uploads| API
+    end
+
+    API -->|Posts and metadata| DB[(Neon PostgreSQL)]
+    API -->|Uploaded images| Media[Cloudinary]
+
+    subgraph GoLab["GoLab · AWS EC2"]
+        Playground[Browser code editor]
+        Runner[Go execution API]
+        Sandbox[Isolated Docker sandbox]
+        Playground -->|Go source and stdin| Runner
+        Runner -->|Compile and execute| Sandbox
+    end
+
+    Visitor --> Site
+    Visitor --> Playground
 ```
+
+The content platform and GoLab runner are separate services. Blog APIs manage
+community content; GoLab handles untrusted code execution inside isolated
+containers.
 
 ---
 
