@@ -28,7 +28,7 @@ func UploadHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if r.Header.Get("X-Admin-Auth") != os.Getenv("ADMIN_AUTH_TOKEN") {
+	if !isAuthorizedAdmin(r) {
 		writeErr(w, http.StatusUnauthorized, "Unauthorized access")
 		return
 	}
