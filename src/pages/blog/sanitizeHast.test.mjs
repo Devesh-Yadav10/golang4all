@@ -134,6 +134,41 @@ test('preserves safe Markdown structure and GFM checkboxes while dropping other 
   });
 });
 
+test('preserves comparison layout classes but strips inline styles', () => {
+  const result = runPlugin([
+    {
+      type: 'element',
+      tagName: 'div',
+      properties: {
+        className: ['go-rust-comparison'],
+        style: 'display: grid',
+      },
+      children: [
+        {
+          type: 'element',
+          tagName: 'div',
+          properties: {className: ['go-rust-card']},
+          children: [],
+        },
+        {
+          type: 'element',
+          tagName: 'div',
+          properties: {className: ['go-rust-vs']},
+          children: [{type: 'text', value: 'VS'}],
+        },
+      ],
+    },
+  ]);
+
+  assert.deepEqual(result[0].properties, {
+    className: ['go-rust-comparison'],
+  });
+  assert.deepEqual(result[0].children.map(({properties}) => properties), [
+    {className: ['go-rust-card']},
+    {className: ['go-rust-vs']},
+  ]);
+});
+
 test('isSafeUrl allows expected schemes and rejects dangerous or protocol-relative URLs', () => {
   assert.equal(isSafeUrl('https://example.com'), true);
   assert.equal(isSafeUrl('http://example.com/a'), true);

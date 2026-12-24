@@ -280,6 +280,67 @@
   }
 }
 
+.markdown :global(.go-rust-comparison) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 24px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 36px 20px;
+  margin: 24px 0;
+  border-radius: 16px;
+  background: #171b20;
+}
+
+.markdown :global(.go-rust-card) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 220px;
+  height: 170px;
+  padding: 22px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.markdown :global(.go-rust-card img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 176px;
+  max-height: 126px;
+  object-fit: contain;
+  margin: 0;
+}
+
+.markdown :global(.go-rust-vs) {
+  color: #fff;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 480px) {
+  .markdown :global(.go-rust-comparison) {
+    gap: 10px;
+    padding: 24px 12px;
+  }
+
+  .markdown :global(.go-rust-card) {
+    height: 125px;
+    padding: 10px;
+  }
+
+  .markdown :global(.go-rust-vs) {
+    font-size: 18px;
+  }
+}
+
 .blogPage {
   background: var(--ifm-background-color);
   grid-template-columns: 280px minmax(0, 1fr) 230px;
