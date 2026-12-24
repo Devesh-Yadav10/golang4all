@@ -28,7 +28,8 @@ for how that growth works.
 3. Maintainers will help with formatting, metadata, and images, then publish it through the blog admin console. Rough drafts are welcome. Canonical URLs are optional metadata maintainers can handle; the blog does not use canonical frontmatter.
 
 No pull request or frontmatter is required. Posts are reviewed before they are
-published.
+published. On the blog, second- and third-level headings appear under “On this
+page.” Repeated headings get separate anchors, such as `#setup` and `#setup-1`.
 
 ## Build and open source
 
