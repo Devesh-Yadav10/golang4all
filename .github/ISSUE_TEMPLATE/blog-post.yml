@@ -7,6 +7,8 @@ body:
       value: |
         Thanks for contributing to the GolangForAll blog!
 
+        We're looking for practical, original posts with useful examples and clear takeaways. Regular contributors are especially welcome; sustained, constructive contributions can grow into maintainer responsibilities as the community grows. See the [governance guide](https://github.com/DhawalShankar/golang4all/blob/main/GOVERNANCE.md) for details.
+
         Posts are reviewed by maintainers and published through the site's admin console. You do not need to open a pull request or add YAML frontmatter. We can help with Markdown formatting, post metadata, and images.
 
         You can use the [copy-paste blog post starter](https://github.com/DhawalShankar/golang4all/blob/main/.github/BLOG_POST_TEMPLATE.md).

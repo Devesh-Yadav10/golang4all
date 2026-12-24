@@ -400,6 +400,13 @@ export default function Blog() {
                     className={styles.contributeCallout}
                     aria-labelledby="write-post-title">
                     <h2 id="write-post-title">Write a post on GitHub</h2>
+                    <p>
+                      We’re looking for practical, original posts with useful
+                      examples and clear takeaways. We also welcome regular
+                      contributors; sustained, constructive contributions can
+                      grow into maintainer responsibilities as the community
+                      grows.
+                    </p>
                     <ol>
                       <li>
                         <a href="https://github.com/DhawalShankar/golang4all/issues/new?template=blog-post.yml">

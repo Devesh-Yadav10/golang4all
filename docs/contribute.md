@@ -17,6 +17,12 @@ Write to **work.dshukla@gmail.com** with a rough topic and we'll find a slot.
 If you'd rather write than speak, contribute a debugging note, Go tutorial,
 project build log, or meetup recap:
 
+We're looking for practical, original posts with useful examples and clear
+takeaways. Regular contributors are especially welcome; sustained, constructive
+contributions can grow into maintainer responsibilities as the community grows.
+See the [governance guide](https://github.com/DhawalShankar/golang4all/blob/main/GOVERNANCE.md)
+for how that growth works.
+
 1. [Open a blog post issue](https://github.com/DhawalShankar/golang4all/issues/new?template=blog-post.yml) with your idea or draft.
 2. Paste a rough outline or Markdown draft; the [copy-paste starter](https://github.com/DhawalShankar/golang4all/blob/main/.github/BLOG_POST_TEMPLATE.md) is optional.
 3. Maintainers will help with formatting, metadata, and images, then publish it through the blog admin console. Rough drafts are welcome. Canonical URLs are optional metadata maintainers can handle; the blog does not use canonical frontmatter.
