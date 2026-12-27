@@ -1,5 +1,11 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import ReactMarkdown from 'react-markdown';
+import remarkMath from 'remark-math';
+import rehypeRaw from 'rehype-raw';
+import rehypeKatex from 'rehype-katex';
 import {isSafeUrl, rehypeSanitizeBlogHtml} from './sanitizeHast.mjs';
 
 function runPlugin(children) {
@@ -134,39 +140,22 @@ test('preserves safe Markdown structure and GFM checkboxes while dropping other 
   });
 });
 
-test('preserves comparison layout classes but strips inline styles', () => {
-  const result = runPlugin([
-    {
-      type: 'element',
-      tagName: 'div',
-      properties: {
-        className: ['go-rust-comparison'],
-        style: 'display: grid',
-      },
-      children: [
-        {
-          type: 'element',
-          tagName: 'div',
-          properties: {className: ['go-rust-card']},
-          children: [],
-        },
-        {
-          type: 'element',
-          tagName: 'div',
-          properties: {className: ['go-rust-vs']},
-          children: [{type: 'text', value: 'VS'}],
-        },
-      ],
-    },
-  ]);
+test('renders article comparison classes through raw HTML sanitization', () => {
+  const markdown = `
+<div class="go-rust-comparison" style="display: block">
+  <div class="go-rust-card"><img src="https://go.dev/blog/gopher/gopher.png" alt="Go Gopher" /></div>
+  <div class="go-rust-vs">VS</div>
+  <div class="go-rust-card"><img src="https://www.rust-lang.org/static/images/rust-logo-blk.svg" alt="Rust logo" /></div>
+</div>`;
+  const html = renderToStaticMarkup(React.createElement(ReactMarkdown, {
+    rehypePlugins: [rehypeRaw, rehypeSanitizeBlogHtml],
+  }, markdown));
 
-  assert.deepEqual(result[0].properties, {
-    className: ['go-rust-comparison'],
-  });
-  assert.deepEqual(result[0].children.map(({properties}) => properties), [
-    {className: ['go-rust-card']},
-    {className: ['go-rust-vs']},
-  ]);
+  assert.match(html, /class="go-rust-comparison"/);
+  assert.equal((html.match(/class="go-rust-card"/g) || []).length, 2);
+  assert.match(html, /class="go-rust-vs">VS<\/div>/);
+  assert.equal((html.match(/<img /g) || []).length, 2);
+  assert.doesNotMatch(html, /style=/);
 });
 
 test('isSafeUrl allows expected schemes and rejects dangerous or protocol-relative URLs', () => {
@@ -179,4 +168,36 @@ test('isSafeUrl allows expected schemes and rejects dangerous or protocol-relati
   assert.equal(isSafeUrl('vbscript:msgbox(1)'), false);
   assert.equal(isSafeUrl('data:text/html,hi'), false);
   assert.equal(isSafeUrl('//evil.example/x.js'), false);
+});
+
+test('renders inline and display LaTeX math after sanitization while blocking raw math HTML', () => {
+  const markdown = `
+Inline: $E = mc^2$
+
+$$
+\\text{Speed} = \\frac{\\text{Distance}}{\\text{Time}}
+$$
+
+<math><mtext>raw-html-math</mtext></math>
+`;
+  const html = renderToStaticMarkup(React.createElement(ReactMarkdown, {
+    remarkPlugins: [remarkMath],
+    rehypePlugins: [rehypeRaw, rehypeSanitizeBlogHtml, rehypeKatex],
+  }, markdown));
+
+  assert.match(html, /class="katex-display"/);
+  assert.match(html, /class="katex"/);
+  assert.match(html, /Speed/);
+  assert.match(html, /Distance/);
+  assert.match(html, /Time/);
+  assert.doesNotMatch(html, /raw-html-math/);
+});
+
+test('renders malformed LaTeX safely without throwing', () => {
+  const html = renderToStaticMarkup(React.createElement(ReactMarkdown, {
+    remarkPlugins: [remarkMath],
+    rehypePlugins: [rehypeRaw, rehypeSanitizeBlogHtml, rehypeKatex],
+  }, '$$\n\\frac{1}{\n$$'));
+
+  assert.match(html, /katex-error/);
 });

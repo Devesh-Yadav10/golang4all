@@ -545,6 +545,12 @@
   border-radius: 0.8rem;
 }
 
+.markdown :global(.katex-display) {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
 .backButton {
   border-color: var(--ifm-color-emphasis-300);
   border-radius: 0.6rem;

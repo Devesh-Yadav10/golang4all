@@ -3,7 +3,10 @@ import Layout from '@theme/Layout';
 import clsx from 'clsx';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import remarkMath from 'remark-math';
 import rehypeRaw from 'rehype-raw';
+import rehypeKatex from 'rehype-katex';
+import 'katex/dist/katex.min.css';
 import {rehypeSanitizeBlogHtml} from './sanitizeHast.mjs';
 import {getNodeText, rehypeArticleHeadings} from './articleHeadings.mjs';
 import {readBlogLocation, subscribeBlogLocation} from './blogLocation.mjs';
@@ -99,10 +102,11 @@ function getPostExcerpt(markdown) {
 const ArticleMarkdown = React.memo(function ArticleMarkdown({content}) {
   return (
     <ReactMarkdown
-      remarkPlugins={[remarkGfm]}
+      remarkPlugins={[remarkGfm, remarkMath]}
       rehypePlugins={[
         rehypeRaw,
         rehypeSanitizeBlogHtml,
+        rehypeKatex,
         rehypeArticleHeadings,
         rehypeCompactCreditBrandSections,
       ]}
