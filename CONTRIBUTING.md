@@ -94,6 +94,17 @@ that is not yours to license.
 - Include screenshots or a short recording for visible UI changes.
 - Keep the pull request focused and be open to review feedback.
 
+## Social Winter of Code (SWoC)
+
+If you are contributing under Social Winter of Code (SWoC), please:
+
+- Pick an issue labeled `SWoC27` and comment on it before starting work.
+- **Explicitly mention that you are contributing under SWoC** in your issue and
+  pull request comments (for example, `Contributing under SWoC27`), so
+  maintainers can apply the `SWoC27` label and track your contribution properly.
+- Follow the same setup, testing, and pull request guidelines as all other
+  contributions.
+
 ## Community expectations
 
 Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report potential
