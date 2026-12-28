@@ -3,6 +3,7 @@ import React, { useCallback, useState, useEffect, useRef } from 'react';
 import Layout from '@theme/Layout';
 import styles from './admin.module.css';
 import { fetchAdminPosts } from '../utils/adminPosts.mjs';
+import { IMAGE_ACCEPT, IMAGE_UPLOAD_HINT, uploadAdminImage } from '../utils/adminImageUpload.mjs';
 
 const SECTION_LABELS = {
   fundamentals: 'Fundamentals',
@@ -73,32 +74,21 @@ export default function AdminPanel() {
   };
 
   const handleImageUpload = async (e) => {
-    const file = e.target.files[0];
+    const input = e.currentTarget;
+    const file = input.files[0];
     if (!file) return;
     setUploading(true);
     setError('');
 
-    const formData = new FormData();
-    formData.append('image', file);
-
     try {
-      const res = await fetch('/api/upload', {
-        method: 'POST',
-        headers: { 'X-Admin-Auth': authToken },
-        body: formData,
-      });
-      const data = await res.json();
-      if (res.ok) {
-        const altText = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
-        insertAtCursor(`\n\n![${altText}](${data.url})\n\n`);
-      } else {
-        setError(data.error || 'Upload failed');
-      }
+      const url = await uploadAdminImage(file, authToken);
+      const altText = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
+      insertAtCursor(`\n\n![${altText}](${url})\n\n`);
     } catch (err) {
-      setError('Upload failed');
+      setError(typeof err?.message === 'string' && err.message ? err.message : 'Upload failed');
     } finally {
       setUploading(false);
-      e.target.value = '';
+      input.value = '';
     }
   };
 
@@ -217,11 +207,19 @@ export default function AdminPanel() {
           </select>
 
           <div>
-            <label className={styles.uploadLabel}>
+            <label className={styles.uploadLabel} htmlFor="admin-image">
               Insert image at cursor position in Content below
             </label>
-            <input type="file" accept="image/*" onChange={handleImageUpload} disabled={uploading} />
-            {uploading && <span className={styles.uploadStatus}>Uploading...</span>}
+            <p id="admin-image-hint">{IMAGE_UPLOAD_HINT}</p>
+            <input
+              id="admin-image"
+              type="file"
+              accept={IMAGE_ACCEPT}
+              aria-describedby="admin-image-hint"
+              onChange={handleImageUpload}
+              disabled={uploading}
+            />
+            {uploading && <span className={styles.uploadStatus} role="status">Uploading...</span>}
           </div>
 
           <textarea
