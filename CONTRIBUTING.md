@@ -44,6 +44,19 @@ Run the frontend production build for frontend or documentation changes:
 npm run build
 ```
 
+After the production build, run the browser smoke checks with mocked API endpoints:
+
+```bash
+npx playwright install chromium
+npm run test:smoke
+```
+
+The suite starts the locally built site and checks the home, about, blog, and admin
+routes. It mocks post and image-upload API responses; no Vercel, database, Cloudinary,
+or real admin credentials are required. CI installs the browser dependencies and
+runs this suite after the existing frontend build. The Go handler tests remain
+separate.
+
 Run Go checks for API or database changes:
 
 ```bash

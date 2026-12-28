@@ -3,3 +3,5 @@ build/
 .docusaurus/
 .env.local
 .vercel/
+playwright-report/
+test-results/
