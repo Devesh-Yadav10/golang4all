@@ -2,6 +2,7 @@ package handler
 
 import (
 	"bytes"
+	"encoding/json"
 	"errors"
 	"image"
 	"image/gif"
@@ -11,8 +12,15 @@ import (
 	"mime/multipart"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 )
+
+type roundTripperFunc func(*http.Request) (*http.Response, error)
+
+func (f roundTripperFunc) RoundTrip(req *http.Request) (*http.Response, error) {
+	return f(req)
+}
 
 func buildMultipartRequest(t *testing.T, fieldName, filename string, payload []byte) *http.Request {
 	t.Helper()
@@ -76,6 +84,51 @@ func TestUploadRejectsDisguisedImages(t *testing.T) {
 				t.Fatalf("expected 415, got %d: %s", rec.Code, rec.Body.String())
 			}
 		})
+	}
+}
+
+func TestUploadHandlerUploadsValidImage(t *testing.T) {
+	t.Setenv("ADMIN_AUTH_TOKEN", "test-token")
+	t.Setenv("CLOUDINARY_CLOUD_NAME", "synthetic")
+	t.Setenv("CLOUDINARY_API_KEY", "synthetic-key")
+	t.Setenv("CLOUDINARY_API_SECRET", "synthetic-secret")
+
+	var data bytes.Buffer
+	if err := png.Encode(&data, image.NewRGBA(image.Rect(0, 0, 2, 2))); err != nil {
+		t.Fatal(err)
+	}
+
+	defaultTransport := http.DefaultTransport
+	http.DefaultTransport = roundTripperFunc(func(req *http.Request) (*http.Response, error) {
+		if req.URL.Host != "api.cloudinary.com" || req.URL.Path != "/v1_1/synthetic/auto/upload" {
+			t.Errorf("unexpected storage request URL: %s", req.URL)
+		}
+		body, err := io.ReadAll(req.Body)
+		if err != nil {
+			t.Errorf("read storage request body: %v", err)
+		}
+		if !bytes.Contains(body, []byte("golangforall-posts")) || !bytes.Contains(body, data.Bytes()) {
+			t.Error("storage request did not contain the upload folder and valid image")
+		}
+		return &http.Response{
+			StatusCode: http.StatusOK,
+			Header:     make(http.Header),
+			Body:       io.NopCloser(strings.NewReader(`{"secure_url":"https://images.example.test/post.png"}`)),
+			Request:    req,
+		}, nil
+	})
+	t.Cleanup(func() { http.DefaultTransport = defaultTransport })
+
+	req := buildMultipartRequest(t, "image", "example.png", data.Bytes())
+	rec := httptest.NewRecorder()
+	UploadHandler(rec, req)
+
+	var response UploadResponse
+	if err := json.NewDecoder(rec.Body).Decode(&response); err != nil {
+		t.Fatalf("decode upload response: %v", err)
+	}
+	if rec.Code != http.StatusOK || response.URL != "https://images.example.test/post.png" {
+		t.Fatalf("expected successful upload response, got status %d and URL %q: %s", rec.Code, response.URL, rec.Body.String())
 	}
 }
 
