@@ -21,3 +21,4 @@
 - [ ] The change is focused and does not include unrelated edits.
 - [ ] I did not include secrets, credentials, or personal data.
 - [ ] I updated relevant documentation.
+- [ ] (Optional) I am contributing under SWoC27 and mentioned it in my issue/PR comments.
