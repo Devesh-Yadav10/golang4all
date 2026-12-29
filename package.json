@@ -8,9 +8,10 @@
   "scripts": {
     "start": "docusaurus start",
     "build": "docusaurus build",
-    "test:smoke": "node --test src/utils/*.test.mjs src/pages/blog/*.test.mjs",
+    "test:unit": "node --test src/utils/*.test.mjs src/pages/blog/*.test.mjs",
     "serve": "docusaurus serve",
-    "clear": "docusaurus clear"
+    "clear": "docusaurus clear",
+    "test:smoke": "playwright test"
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.1",
@@ -38,5 +39,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
   }
 }
